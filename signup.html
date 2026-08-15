@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Us - Green Voice Global NGO</title>
+    <!-- Tailwind CSS & Font Loading -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        ecoForest: '#0B291B',
+                        ecoLeaf: '#1E5E3A',
+                        ecoSage: '#A3B899',
+                        ecoGold: '#D4A373',
+                        ecoClay: '#E76F51'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F4F6F0] text-gray-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-stone-200/60 transition-all shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-full bg-ecoForest flex items-center justify-center text-white text-sm">🌱</div>
+                <span class="font-extrabold text-lg text-ecoForest tracking-tight group-hover:text-ecoLeaf transition-colors">Green Voice Global</span>
+            </a>
+            <div class="flex items-center gap-4 text-xs font-bold">
+                <a href="login.html" class="text-ecoForest hover:underline">Already registered? Log In →</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN SIGNUP CONTAINER -->
+    <main class="flex-grow flex items-center justify-center p-6 my-8">
+        <div class="bg-white max-w-md w-full p-8 rounded-[24px] shadow-xl shadow-stone-300/40 border border-stone-200">
+            
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-50 text-ecoClay text-2xl mb-3">🤝</div>
+                <h1 class="text-2xl font-extrabold text-ecoForest tracking-tight">Become a Supporter</h1>
+                <p class="text-xs font-medium text-stone-500 mt-1">Join our community to empower education & eco-initiatives</p>
+            </div>
+
+            <!-- Status Banner -->
+            <div id="alert-box" class="hidden mb-4 p-3 text-xs rounded-xl font-semibold text-center"></div>
+
+            <form id="user-signup-form" onsubmit="handleUserSignup(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Full Name</label>
+                    <input type="text" id="name" required placeholder="Alex Morgan" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-ecoForest transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Email Address</label>
+                    <input type="email" id="email" required placeholder="alex@example.com" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-ecoForest transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-1">Password</label>
+                    <input type="password" id="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-ecoForest transition-all">
+                </div>
+
+                <button type="submit" id="submit-btn" class="w-full bg-ecoClay hover:bg-[#d95d3f] text-white font-bold py-3.5 rounded-xl shadow-md transition-all text-sm tracking-wide mt-2">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-stone-100 flex flex-col items-center gap-2 text-xs text-stone-500">
+                <p>Already have an account? <a href="login.html" class="text-ecoForest font-bold hover:underline">Log In</a></p>
+                <p class="text-[11px] text-stone-400 mt-1">Need NGO Admin Access? <a href="admin-signup.html" class="text-stone-700 font-bold hover:underline">Register Admin Account</a></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-ecoForest text-stone-400 py-6 border-t border-emerald-950 text-xs text-center">
+        <p class="text-white font-bold">Green Voice Global NGO</p>
+    </footer>
+
+    <script>
+        async function handleUserSignup(e) {
+            e.preventDefault();
+            const alertBox = document.getElementById('alert-box');
+            const submitBtn = document.getElementById('submit-btn');
+
+            alertBox.className = 'hidden mb-4 p-3 text-xs rounded-xl font-semibold text-center';
+            submitBtn.innerText = 'Creating Account...';
+            submitBtn.disabled = true;
+
+            const payload = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Sign-up failed.');
+                }
+
+                alertBox.innerText = 'Account created successfully! Redirecting to login...';
+                alertBox.classList.add('bg-emerald-50', 'text-emerald-700', 'border', 'border-emerald-200');
+                alertBox.classList.remove('hidden');
+
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+
+            } catch (err) {
+                alertBox.innerText = err.message;
+                alertBox.classList.add('bg-red-50', 'text-red-600', 'border', 'border-red-200');
+                alertBox.classList.remove('hidden');
+                submitBtn.innerText = 'Create Account';
+                submitBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

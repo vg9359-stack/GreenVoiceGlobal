@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Sign In - Green Voice Global NGO</title>
+
+    <!-- AUTO-REDIRECT IF ALREADY LOGGED IN AS ADMIN -->
+    <script>
+        const existingToken = localStorage.getItem('gvg_admin_token');
+        const existingAdmin = JSON.parse(localStorage.getItem('gvg_admin_user') || '{}');
+        if (existingToken && existingAdmin.role === 'admin') {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+
+    <!-- Tailwind CSS & Font Loading -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        ecoForest: '#0B291B',
+                        ecoLeaf: '#1E5E3A',
+                        ecoSage: '#A3B899',
+                        ecoGold: '#D4A373',
+                        ecoClay: '#E76F51'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F4F6F0] text-gray-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-stone-200/60 transition-all shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-full bg-ecoForest flex items-center justify-center text-white text-sm">🌱</div>
+                <span class="font-extrabold text-lg text-ecoForest tracking-tight group-hover:text-ecoLeaf transition-colors">Green Voice Global</span>
+            </a>
+            <div class="flex items-center gap-6 text-sm font-bold text-gray-600">
+                <a href="index.html" class="hover:text-ecoForest transition-colors">Home</a>
+                <span class="text-xs uppercase font-extrabold text-stone-400 bg-stone-100 px-3 py-1.5 rounded-lg">Admin Portal</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN SIGN IN FORM -->
+    <main class="flex-grow flex items-center justify-center p-6 my-8">
+        <div class="bg-white max-w-md w-full p-8 md:p-10 rounded-[28px] shadow-xl shadow-stone-300/40 border border-stone-200/80 relative overflow-hidden">
+            
+            <!-- Top Banner Decorative Accent -->
+            <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-ecoForest via-ecoLeaf to-ecoClay"></div>
+
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50 text-ecoClay text-2xl mb-3 border border-amber-200/50 shadow-inner">
+                    🛡️
+                </div>
+                <h1 class="text-2xl font-extrabold text-ecoForest tracking-tight">Admin Sign In</h1>
+                <p class="text-xs text-stone-500 mt-1.5 font-medium">Authentication required to access command center</p>
+            </div>
+
+            <!-- Error Notification Banner -->
+            <div id="error-box" class="hidden mb-6 p-4 bg-red-50 border border-red-200 text-red-600 text-xs rounded-xl font-semibold leading-relaxed"></div>
+
+            <form id="admin-login-form" onsubmit="handleAdminSignIn(event)" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Admin Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        required 
+                        placeholder="sarah.connor@greenvoice.org" 
+                        class="w-full px-4 py-3.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-ecoForest focus:border-transparent transition-all"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        required 
+                        placeholder="••••••••" 
+                        class="w-full px-4 py-3.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-ecoForest focus:border-transparent transition-all"
+                    >
+                </div>
+
+                <button 
+                    type="submit" 
+                    id="submit-btn" 
+                    class="w-full bg-ecoForest hover:bg-ecoLeaf text-white font-extrabold py-4 rounded-xl shadow-md hover:shadow-lg transition-all text-sm tracking-wide mt-2"
+                >
+                    Sign In to Dashboard →
+                </button>
+            </form>
+
+            <!-- Quick Demo Credentials Helper -->
+            <div class="mt-8 pt-6 border-t border-stone-100 text-center">
+                <p class="text-[11px] text-stone-400 font-medium mb-2">Testing local database setup?</p>
+                <button onclick="fillDemoCredentials()" class="text-xs text-ecoClay hover:underline font-bold inline-flex items-center gap-1">
+                    ⚡ Auto-fill Admin Credentials
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-ecoForest text-stone-400 py-6 border-t border-emerald-950">
+        <div class="max-w-6xl mx-auto px-6 text-center text-xs font-medium">
+            <p class="text-stone-300">Green Voice Global NGO • Administrative Security System</p>
+        </div>
+    </footer>
+
+    <!-- SIGN IN LOGIC -->
+    <script>
+        async function handleAdminSignIn(e) {
+            e.preventDefault();
+            
+            const errorBox = document.getElementById('error-box');
+            const submitBtn = document.getElementById('submit-btn');
+
+            errorBox.classList.add('hidden');
+            errorBox.innerText = '';
+            submitBtn.innerText = 'Authenticating...';
+            submitBtn.disabled = true;
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            try {
+                // Try admin login API endpoint
+                const response = await fetch('http://localhost:5000/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || 'Invalid admin credentials.');
+                }
+
+                const userRole = data.admin?.role || data.user?.role || 'admin';
+                const userInfo = data.admin || data.user || { email, role: 'admin' };
+
+                if (userRole !== 'admin') {
+                    throw new Error('Access denied. Regular supporter accounts cannot access the admin panel.');
+                }
+
+                // Save authentication session details
+                localStorage.setItem('gvg_admin_token', data.token || 'demo_admin_jwt_token');
+                localStorage.setItem('gvg_admin_user', JSON.stringify(userInfo));
+
+                // Redirect immediately to admin command center
+                window.location.href = 'dashboard.html';
+
+            } catch (err) {
+                console.error('Login Error:', err);
+                
+                if (err.message.includes('Failed to fetch')) {
+                    errorBox.innerText = '⚠️ Backend offline! Please ensure "node server.js" is running on http://localhost:5000.';
+                } else {
+                    errorBox.innerText = `⚠️ ${err.message}`;
+                }
+                
+                errorBox.classList.remove('hidden');
+            } finally {
+                submitBtn.innerText = 'Sign In to Dashboard →';
+                submitBtn.disabled = false;
+            }
+        }
+
+        function fillDemoCredentials() {
+            document.getElementById('email').value = 'sarah.connor@greenvoice.org';
+            document.getElementById('password').value = 'Admin@2026';
+        }
+    </script>
+</body>
+</html>

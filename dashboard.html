@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Command Center - Green Voice Global NGO</title>
+    
+    <!-- ADMIN ROUTE GUARD (Executes before rendering page body) -->
+    <script>
+        const adminToken = localStorage.getItem('gvg_admin_token');
+        const adminUser = JSON.parse(localStorage.getItem('gvg_admin_user') || '{}');
+
+        if (!adminToken || adminUser.role !== 'admin') {
+            alert('⚠️ Access Denied! Please log in as an authorized admin.');
+            localStorage.removeItem('gvg_admin_token');
+            localStorage.removeItem('gvg_admin_user');
+            window.location.href = 'admin-signin.html';
+        }
+    </script>
+
+    <!-- Tailwind CSS, Fonts & Chart.js -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        ecoForest: '#0B291B',
+                        ecoLeaf: '#1E5E3A',
+                        ecoSage: '#A3B899',
+                        ecoGold: '#D4A373',
+                        ecoClay: '#E76F51'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F4F6F0] text-gray-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-40 border-b border-stone-200/60 transition-all shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-full bg-ecoForest flex items-center justify-center text-white text-base shadow-sm">🌱</div>
+                <div>
+                    <span class="font-extrabold text-lg text-ecoForest tracking-tight group-hover:text-ecoLeaf transition-colors block leading-none">Green Voice Global</span>
+                    <span class="text-[10px] text-stone-400 font-semibold tracking-wider uppercase">Admin Control Panel</span>
+                </div>
+            </a>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex items-center gap-8 text-sm font-bold text-gray-600">
+                    <a href="index.html" class="hover:text-ecoForest transition-colors">Home</a>
+                    <a href="dashboard.html" class="text-ecoForest border-b-2 border-ecoForest pb-1">Admin Dashboard</a>
+                    <a href="donate.html" class="bg-ecoClay hover:bg-[#d95d3f] text-white px-5 py-2.5 rounded-xl shadow-md transition-all tracking-wide">Donate Now</a>
+                </div>
+
+                <!-- Admin User Info & Actions -->
+                <div class="flex items-center gap-3 pl-4 border-l border-stone-200">
+                    <div class="text-right hidden sm:block">
+                        <p id="admin-display-name" class="text-xs font-extrabold text-ecoForest">Admin User</p>
+                        <p class="text-[10px] text-emerald-600 font-bold uppercase tracking-wider">Authorized</p>
+                    </div>
+                    <button onclick="logoutAdmin()" class="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5">
+                        <span>Sign Out</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="flex-grow max-w-7xl w-full mx-auto p-6 md:p-10 space-y-8">
+        
+        <!-- Header Controls -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-3xl font-extrabold text-ecoForest tracking-tight mb-1">Command Center</h1>
+                <p class="text-sm font-medium text-gray-500">Real-time MySQL transaction monitoring for Irular Education Fund.</p>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="initializeDashboard()" class="text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-stone-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <span>Refresh Data</span>
+                </button>
+                <button onclick="downloadExcelLedger()" class="text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2.5 rounded-xl shadow-sm transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    <span>Excel Ledger (.xlsx)</span>
+                </button>
+                <button onclick="clearDatabase()" class="text-xs font-bold bg-red-50 text-red-600 border border-red-200 px-4 py-2.5 rounded-xl hover:bg-red-100 transition-colors">
+                    ⚠️ Wipe Test DB
+                </button>
+            </div>
+        </div>
+
+        <!-- Overview Stat Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/80 flex flex-col justify-between">
+                <div>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-stone-400">Total Funds Secured</span>
+                    <p id="stat-amount" class="text-3xl font-black text-ecoForest mt-1">₹0</p>
+                </div>
+                <div class="mt-4 flex items-center justify-between text-xs">
+                    <span class="font-medium text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-2.5 py-1 rounded-md">● Live Database</span>
+                    <span id="stat-avg" class="text-stone-400 font-medium">Avg: ₹0/donation</span>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/80 flex flex-col justify-between">
+                <div>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-stone-400">Total Contributions</span>
+                    <p id="stat-count" class="text-3xl font-black text-ecoClay mt-1">0</p>
+                </div>
+                <div class="mt-4 text-xs font-medium text-stone-500">
+                    Processed successfully
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/80 flex flex-col justify-between">
+                <div>
+                    <span class="text-[10px] uppercase font-bold tracking-widest text-stone-400">Children Supported (Est.)</span>
+                    <p id="stat-kids" class="text-3xl font-black text-ecoGold mt-1">0</p>
+                </div>
+                <div class="mt-4 text-xs font-medium text-stone-500">
+                    Based on ₹865 kit cost
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Visualizations -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-stone-200/80">
+                <h3 class="text-sm font-bold text-ecoForest mb-4">Donation Accumulation Trend</h3>
+                <div class="h-56">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/80">
+                <h3 class="text-sm font-bold text-ecoForest mb-4">Billing Distribution</h3>
+                <div class="h-56 flex items-center justify-center">
+                    <canvas id="modeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Table Card -->
+        <div class="bg-white rounded-[24px] shadow-lg shadow-stone-300/30 border border-stone-200 overflow-hidden">
+            
+            <!-- Table Header Toolbar -->
+            <div class="p-6 border-b border-stone-100 bg-stone-50/50 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <h2 class="text-lg font-bold text-ecoForest">Transaction Ledger</h2>
+                    <span id="db-status-badge" class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                        MySQL Connected
+                    </span>
+                </div>
+
+                <!-- Search & Filters -->
+                <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+                    <div class="relative flex-grow sm:flex-grow-0 sm:w-64">
+                        <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search ID or Email..." class="w-full pl-9 pr-4 py-2 bg-white border border-stone-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ecoLeaf transition-all">
+                        <svg class="w-4 h-4 text-stone-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+
+                    <select id="mode-filter" onchange="applyFilters()" class="py-2 px-3 bg-white border border-stone-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-ecoLeaf">
+                        <option value="ALL">All Modes</option>
+                        <option value="one-time">One-Time</option>
+                        <option value="monthly">Monthly</option>
+                    </select>
+
+                    <button onclick="exportToCSV()" class="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        <span>CSV Export</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Table Container -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-stone-50 text-[10px] uppercase tracking-widest text-stone-400 border-b border-stone-200">
+                            <th class="py-4 px-6 font-bold">Transaction ID</th>
+                            <th class="py-4 px-6 font-bold">Date & Time</th>
+                            <th class="py-4 px-6 font-bold">Donor Email</th>
+                            <th class="py-4 px-6 font-bold">Billing Mode</th>
+                            <th class="py-4 px-6 font-bold text-right">Amount</th>
+                            <th class="py-4 px-6 font-bold text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transaction-tbody" class="text-sm">
+                        <!-- Dynamic Rows Injected Here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Table Pagination Bar -->
+            <div class="px-6 py-4 bg-stone-50/50 border-t border-stone-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-stone-500">
+                <span id="pagination-info">Showing 0 of 0 entries</span>
+                <div class="flex items-center gap-2">
+                    <button id="btn-prev" onclick="changePage(-1)" class="px-3 py-1.5 bg-white border border-stone-200 rounded-lg hover:bg-stone-100 disabled:opacity-40 transition">Previous</button>
+                    <span id="page-num" class="font-bold text-ecoForest px-2">Page 1</span>
+                    <button id="btn-next" onclick="changePage(1)" class="px-3 py-1.5 bg-white border border-stone-200 rounded-lg hover:bg-stone-100 disabled:opacity-40 transition">Next</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- TRANSACTION DETAIL MODAL -->
+    <div id="detail-modal" class="fixed inset-0 bg-stone-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200 animate-in fade-in zoom-in duration-200">
+            <div class="flex justify-between items-center mb-4 border-b border-stone-100 pb-3">
+                <h3 class="font-extrabold text-ecoForest text-base">Transaction Metadata</h3>
+                <button onclick="closeModal()" class="text-stone-400 hover:text-stone-700 font-bold text-lg">&times;</button>
+            </div>
+            <div id="modal-body" class="space-y-3 text-xs">
+                <!-- Dynamically populated -->
+            </div>
+            <button onclick="closeModal()" class="mt-6 w-full py-2.5 bg-ecoForest hover:bg-ecoLeaf text-white font-bold rounded-xl transition">Close</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-ecoForest text-stone-400 py-8 border-t border-emerald-950 mt-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <p class="text-white font-bold">Green Voice Global NGO • Secure Admin Portal</p>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:text-white transition-colors">Home</a>
+                <a href="donate.html" class="hover:text-white transition-colors">Donate</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DASHBOARD ENGINE LOGIC -->
+    <script>
+        // Data Stores
+        let rawTransactions = [];
+        let filteredRecords = [];
+        let currentPage = 1;
+        const rowsPerPage = 7;
+        let trendChartObj = null;
+        let modeChartObj = null;
+
+        // Set active admin display name
+        if (adminUser && adminUser.name) {
+            document.getElementById('admin-display-name').innerText = adminUser.name;
+        } else if (adminUser && adminUser.email) {
+            document.getElementById('admin-display-name').innerText = adminUser.email;
+        }
+
+        // Initialize Data Fetching
+        async function initializeDashboard() {
+            const tbody = document.getElementById('transaction-tbody');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="py-12 text-center text-stone-400 font-medium text-sm">
+                        ⏳ Synchronizing live transactions from MySQL server...
+                    </td>
+                </tr>
+            `;
+
+            try {
+                // Pass auth token in request headers
+                const response = await fetch('http://localhost:5000/api/donations', {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${adminToken}`
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP Error: ${response.status}`);
+                }
+
+                const result = await response.json();
+                rawTransactions = Array.isArray(result) ? result : (result.data || []);
+
+                // Update summary statistics
+                updateMetrics(rawTransactions);
+                
+                // Render charts
+                renderCharts(rawTransactions);
+
+                // Initial filter/page setup
+                applyFilters();
+
+            } catch (error) {
+                console.error('Error fetching transactions:', error);
+                document.getElementById('db-status-badge').className = "text-[10px] font-bold uppercase tracking-wider text-red-700 bg-red-50 border border-red-200 px-2.5 py-1 rounded-full";
+                document.getElementById('db-status-badge').innerText = "Database Disconnected";
+
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-12 text-center text-red-500 font-medium text-sm">
+                            ⚠️ Unable to connect to backend server.<br>
+                            <span class="text-xs text-stone-400 font-normal">Ensure <code>node server.js</code> is running at http://localhost:5000</span>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        // Metrics Calculation
+        function updateMetrics(records) {
+            let totalRevenue = 0;
+            records.forEach(txn => {
+                totalRevenue += parseFloat(txn.amount || 0);
+            });
+
+            const totalKids = Math.floor(totalRevenue / 865);
+            const avgAmount = records.length ? Math.round(totalRevenue / records.length) : 0;
+
+            document.getElementById('stat-amount').innerText = '₹' + totalRevenue.toLocaleString('en-IN');
+            document.getElementById('stat-count').innerText = records.length;
+            document.getElementById('stat-kids').innerText = totalKids;
+            document.getElementById('stat-avg').innerText = `Avg: ₹${avgAmount.toLocaleString('en-IN')}/donation`;
+        }
+
+        // Search & Filter Logic
+        function applyFilters() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const mode = document.getElementById('mode-filter').value;
+
+            filteredRecords = rawTransactions.filter(txn => {
+                const txnId = String(txn.transaction_id || txn.id || '').toLowerCase();
+                const email = String(txn.donor_email || txn.email || '').toLowerCase();
+                const txnMode = String(txn.payment_mode || txn.mode || '').toLowerCase();
+
+                const matchesSearch = txnId.includes(query) || email.includes(query);
+                const matchesMode = (mode === 'ALL') || (txnMode.includes(mode));
+
+                return matchesSearch && matchesMode;
+            });
+
+            currentPage = 1;
+            renderTablePage();
+        }
+
+        // Table Pagination Render
+        function renderTablePage() {
+            const tbody = document.getElementById('transaction-tbody');
+            tbody.innerHTML = '';
+
+            if (filteredRecords.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-12 text-center text-stone-400 font-medium text-sm">
+                            No matching transaction records found.
+                        </td>
+                    </tr>
+                `;
+                document.getElementById('pagination-info').innerText = 'Showing 0 of 0 entries';
+                document.getElementById('btn-prev').disabled = true;
+                document.getElementById('btn-next').disabled = true;
+                return;
+            }
+
+            const totalPages = Math.ceil(filteredRecords.length / rowsPerPage);
+            const startIdx = (currentPage - 1) * rowsPerPage;
+            const pageData = filteredRecords.slice(startIdx, startIdx + rowsPerPage);
+
+            pageData.forEach(txn => {
+                const tr = document.createElement('tr');
+                tr.className = "border-b border-stone-100 hover:bg-stone-50/80 transition-colors";
+
+                let formattedDate = 'N/A';
+                if (txn.created_at) {
+                    formattedDate = new Date(txn.created_at).toLocaleString('en-IN', {
+                        dateStyle: 'medium',
+                        timeStyle: 'short'
+                    });
+                } else if (txn.date) {
+                    formattedDate = txn.date;
+                }
+
+                const numAmount = parseFloat(txn.amount || 0);
+                const txnIdentifier = txn.transaction_id || `#${txn.id}`;
+                const donorEmail = txn.donor_email || txn.email || 'Anonymous';
+                const paymentMode = txn.payment_mode || txn.mode || 'one-time';
+
+                tr.innerHTML = `
+                    <td class="py-4 px-6 font-mono text-xs font-bold text-ecoForest">${txnIdentifier}</td>
+                    <td class="py-4 px-6 text-xs text-stone-500">${formattedDate}</td>
+                    <td class="py-4 px-6 font-medium text-stone-800">${donorEmail}</td>
+                    <td class="py-4 px-6 text-xs font-medium text-stone-500 capitalize">
+                        <span class="bg-stone-100 px-2.5 py-1 rounded-md border border-stone-200/70">${paymentMode}</span>
+                    </td>
+                    <td class="py-4 px-6 font-bold text-ecoClay text-right text-base">₹${numAmount.toLocaleString('en-IN')}</td>
+                    <td class="py-4 px-6 text-center">
+                        <button onclick="viewModal('${txnIdentifier}')" class="text-xs text-emerald-700 hover:underline font-bold">View</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Update Pagination Controls
+            document.getElementById('pagination-info').innerText = `Showing ${startIdx + 1} to ${Math.min(startIdx + rowsPerPage, filteredRecords.length)} of ${filteredRecords.length} entries`;
+            document.getElementById('page-num').innerText = `Page ${currentPage} of ${totalPages}`;
+            document.getElementById('btn-prev').disabled = currentPage === 1;
+            document.getElementById('btn-next').disabled = currentPage >= totalPages;
+        }
+
+        function changePage(direction) {
+            currentPage += direction;
+            renderTablePage();
+        }
+
+        // Visualizations with Chart.js
+        function renderCharts(records) {
+            if (trendChartObj) trendChartObj.destroy();
+            if (modeChartObj) modeChartObj.destroy();
+
+            // Prepare Data for Trend Chart
+            const sortedRecords = [...records].sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0));
+            let runningTotal = 0;
+            const trendLabels = [];
+            const trendData = [];
+
+            sortedRecords.forEach(r => {
+                runningTotal += parseFloat(r.amount || 0);
+                const dateStr = r.created_at ? new Date(r.created_at).toLocaleDateString() : 'Date';
+                trendLabels.push(dateStr);
+                trendData.push(runningTotal);
+            });
+
+            // Trend Chart Canvas
+            const ctx1 = document.getElementById('trendChart').getContext('2d');
+            trendChartObj = new Chart(ctx1, {
+                type: 'line',
+                data: {
+                    labels: trendLabels.length ? trendLabels : ['Start'],
+                    datasets: [{
+                        label: 'Cumulative Funds (₹)',
+                        data: trendData.length ? trendData : [0],
+                        borderColor: '#1E5E3A',
+                        backgroundColor: 'rgba(30, 94, 58, 0.08)',
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 4
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            // Payment Mode Breakdown
+            let oneTimeCount = 0;
+            let monthlyCount = 0;
+            records.forEach(r => {
+                const mode = String(r.payment_mode || r.mode || '').toLowerCase();
+                if (mode.includes('monthly')) monthlyCount++;
+                else oneTimeCount++;
+            });
+
+            const ctx2 = document.getElementById('modeChart').getContext('2d');
+            modeChartObj = new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['One-Time', 'Monthly'],
+                    datasets: [{
+                        data: [oneTimeCount, monthlyCount],
+                        backgroundColor: ['#E76F51', '#D4A373']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        // Modal Handler
+        function viewModal(identifier) {
+            const item = rawTransactions.find(t => (t.transaction_id || `#${t.id}`) === identifier);
+            if (!item) return;
+
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <div class="flex justify-between py-1.5 border-b border-stone-100">
+                    <span class="text-stone-400 font-medium">Transaction ID:</span>
+                    <span class="font-mono font-bold text-ecoForest">${item.transaction_id || item.id}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-stone-100">
+                    <span class="text-stone-400 font-medium">Donor Email:</span>
+                    <span class="font-bold text-stone-800">${item.donor_email || item.email || 'N/A'}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-stone-100">
+                    <span class="text-stone-400 font-medium">Amount:</span>
+                    <span class="font-bold text-ecoClay">₹${parseFloat(item.amount || 0).toLocaleString('en-IN')}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-stone-100">
+                    <span class="text-stone-400 font-medium">Payment Mode:</span>
+                    <span class="capitalize font-semibold">${item.payment_mode || item.mode || 'One-Time'}</span>
+                </div>
+                <div class="flex justify-between py-1.5 border-b border-stone-100">
+                    <span class="text-stone-400 font-medium">Created Timestamp:</span>
+                    <span>${item.created_at ? new Date(item.created_at).toLocaleString('en-IN') : 'N/A'}</span>
+                </div>
+            `;
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        // CSV Export Utility
+        function exportToCSV() {
+            if (!rawTransactions.length) {
+                alert("No transactions available to export.");
+                return;
+            }
+
+            let csv = 'Transaction ID,Date,Donor Email,Payment Mode,Amount (INR)\n';
+            rawTransactions.forEach(t => {
+                const id = t.transaction_id || t.id || '';
+                const date = t.created_at ? new Date(t.created_at).toISOString() : '';
+                const email = t.donor_email || t.email || '';
+                const mode = t.payment_mode || t.mode || '';
+                const amount = t.amount || 0;
+                csv += `"${id}","${date}","${email}","${mode}",${amount}\n`;
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.setAttribute('href', url);
+            a.setAttribute('download', `GVG_Donations_Ledger_${new Date().toISOString().slice(0,10)}.csv`);
+            a.click();
+        }
+
+        // Server Excel Download
+        function downloadExcelLedger() {
+            window.location.href = 'http://localhost:5000/api/admin/download-donations';
+        }
+
+        // Clear Database Request
+        async function clearDatabase() {
+            const userConfirmed = confirm("⚠️ ARE YOU SURE?\nThis action will permanently delete all donation transactions from the MySQL database.");
+            if (userConfirmed) {
+                try {
+                    const response = await fetch('http://localhost:5000/api/donations', {
+                        method: 'DELETE',
+                        headers: {
+                            'Authorization': `Bearer ${adminToken}`
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        alert("Database wiped successfully.");
+                        initializeDashboard();
+                    } else {
+                        const err = await response.json();
+                        alert(`Failed to wipe database: ${err.error || err.message || 'Server error'}`);
+                    }
+                } catch (error) {
+                    alert(`Server connection error: ${error.message}`);
+                }
+            }
+        }
+
+        // Logout
+        function logoutAdmin() {
+            localStorage.removeItem('gvg_admin_token');
+            localStorage.removeItem('gvg_admin_user');
+            window.location.href = 'admin-signin.html';
+        }
+
+        // Document Ready Listener
+        document.addEventListener('DOMContentLoaded', initializeDashboard);
+    </script>
+</body>
+</html>

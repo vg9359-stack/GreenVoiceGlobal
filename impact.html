@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Green Voice Global NGO</title>
+    <!-- Tailwind CSS & Font Loading -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        ecoForest: '#0B291B',
+                        ecoLeaf: '#1E5E3A',
+                        ecoSage: '#A3B899',
+                        ecoGold: '#D4A373',
+                        ecoClay: '#E76F51'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F4F6F0] text-gray-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-stone-200/60 transition-all shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-full bg-ecoForest flex items-center justify-center text-white text-sm">🌱</div>
+                <span class="font-extrabold text-lg text-ecoForest tracking-tight group-hover:text-ecoLeaf transition-colors">Green Voice Global</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-bold text-gray-600">
+                <a href="index.html" class="hover:text-ecoForest transition-colors">Home</a>
+                <a href="about.html" class="hover:text-ecoForest transition-colors">About Us</a>
+                <a href="dashboard.html" class="text-ecoForest border-b-2 border-ecoForest pb-1">Admin Dashboard</a>
+                <a href="donate.html" class="bg-ecoClay hover:bg-[#d95d3f] text-white px-5 py-2.5 rounded-xl shadow-md transition-all tracking-wide">Donate Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN DASHBOARD AREA -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-6 md:p-10">
+        
+        <!-- Dashboard Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+                <h1 class="text-3xl font-extrabold text-ecoForest tracking-tight mb-2">Command Center</h1>
+                <p class="text-sm font-medium text-gray-500">Real-time local storage transaction monitoring for Irular Education Fund.</p>
+            </div>
+            <button onclick="clearDatabase()" class="text-xs font-bold bg-red-50 text-red-600 border border-red-200 px-4 py-2 rounded-lg hover:bg-red-100 transition-colors">
+                ⚠️ Wipe Test Database
+            </button>
+        </div>
+
+        <!-- Top Overview Statistics -->
+        <div class="grid md:grid-cols-3 gap-6 mb-10">
+            <!-- Stat Card 1 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
+                <h3 class="text-[10px] uppercase font-bold tracking-widest text-gray-400 mb-1">Total Funds Secured</h3>
+                <p id="stat-amount" class="text-3xl font-black text-ecoForest">₹0</p>
+                <div class="mt-2 text-xs font-medium text-emerald-600 bg-emerald-50 inline-block px-2 py-1 rounded">Live Updated</div>
+            </div>
+            
+            <!-- Stat Card 2 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
+                <h3 class="text-[10px] uppercase font-bold tracking-widest text-gray-400 mb-1">Total Contributions</h3>
+                <p id="stat-count" class="text-3xl font-black text-ecoClay">0</p>
+                <div class="mt-2 text-xs font-medium text-stone-500">Processed successfully</div>
+            </div>
+
+            <!-- Stat Card 3 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
+                <h3 class="text-[10px] uppercase font-bold tracking-widest text-gray-400 mb-1">Children Supported (Est.)</h3>
+                <p id="stat-kids" class="text-3xl font-black text-ecoGold">0</p>
+                <div class="mt-2 text-xs font-medium text-stone-500">Based on ₹865 kit cost</div>
+            </div>
+        </div>
+
+        <!-- Data Table Section -->
+        <div class="bg-white rounded-[24px] shadow-lg shadow-stone-300/30 border border-stone-200 overflow-hidden">
+            <div class="p-6 border-b border-stone-100 bg-stone-50/50 flex justify-between items-center">
+                <h2 class="text-lg font-bold text-ecoForest">Transaction Ledger</h2>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Local Storage DB</span>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-stone-50 text-[10px] uppercase tracking-widest text-gray-400 border-b border-stone-200">
+                            <th class="py-4 px-6 font-bold">Transaction ID</th>
+                            <th class="py-4 px-6 font-bold">Date & Time</th>
+                            <th class="py-4 px-6 font-bold">Donor Email</th>
+                            <th class="py-4 px-6 font-bold">Billing Mode</th>
+                            <th class="py-4 px-6 font-bold text-right">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transaction-tbody" class="text-sm">
+                        <!-- Data dynamically injected via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-ecoForest text-stone-400 py-8 border-t border-emerald-950 mt-12">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <p class="text-white font-bold">Green Voice Global NGO • Admin Portal</p>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:text-white transition-colors">Home</a>
+                <a href="donate.html" class="hover:text-white transition-colors">Donate</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DASHBOARD LOGIC ENGINE -->
+    <script>
+        function initializeDashboard() {
+            // Fetch records from LocalStorage
+            const records = JSON.parse(localStorage.getItem('gvg_transactions')) || [];
+            
+            // Calculate Aggregate Statistics
+            let totalRevenue = 0;
+            records.forEach(txn => {
+                totalRevenue += parseFloat(txn.amount);
+            });
+
+            const totalKids = Math.floor(totalRevenue / 865);
+
+            // Update UI Summary Cards
+            document.getElementById('stat-amount').innerText = '₹' + totalRevenue.toLocaleString('en-IN');
+            document.getElementById('stat-count').innerText = records.length;
+            document.getElementById('stat-kids').innerText = totalKids;
+
+            // Render Table Rows
+            const tbody = document.getElementById('transaction-tbody');
+            tbody.innerHTML = ''; // Clear loading state
+
+            if (records.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-12 text-center text-gray-400 font-medium text-sm">
+                            No transactions found. <br>
+                            <a href="donate.html" class="text-ecoClay hover:underline mt-2 inline-block">Go process a test donation!</a>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            // Reverse the array to show newest transactions at the top
+            [...records].reverse().forEach(txn => {
+                const tr = document.createElement('tr');
+                tr.className = "border-b border-stone-100 hover:bg-stone-50/50 transition-colors";
+                
+                tr.innerHTML = `
+                    <td class="py-4 px-6 font-mono text-xs font-bold text-ecoForest">${txn.id}</td>
+                    <td class="py-4 px-6 text-xs text-gray-500">${txn.date}</td>
+                    <td class="py-4 px-6 font-medium text-gray-800">${txn.email}</td>
+                    <td class="py-4 px-6 text-xs font-medium text-gray-500 capitalize">
+                        <span class="bg-stone-100 px-2 py-1 rounded">${txn.mode}</span>
+                    </td>
+                    <td class="py-4 px-6 font-bold text-ecoClay text-right text-base">₹${txn.amount.toLocaleString('en-IN')}</td>
+                `;
+                
+                tbody.appendChild(tr);
+            });
+        }
+
+        function clearDatabase() {
+            const userConfirmed = confirm("Are you sure you want to delete all transaction records? This will clear your Local Storage.");
+            if (userConfirmed) {
+                localStorage.removeItem('gvg_transactions');
+                initializeDashboard();
+            }
+        }
+
+        // Run application logic once the DOM is fully painted
+        document.addEventListener('DOMContentLoaded', initializeDashboard);
+    </script>
+</body>
+</html>

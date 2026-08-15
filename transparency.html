@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Transparency - Green Voice Global NGO</title>
+    <!-- Tailwind CSS & Font Loading -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        ecoForest: '#0B291B',
+                        ecoLeaf: '#1E5E3A',
+                        ecoSage: '#A3B899',
+                        ecoGold: '#D4A373',
+                        ecoClay: '#E76F51'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F4F6F0] text-gray-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-stone-200/60 transition-all shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-full bg-ecoForest flex items-center justify-center text-white text-sm">🌱</div>
+                <span class="font-extrabold text-lg text-ecoForest tracking-tight group-hover:text-ecoLeaf transition-colors">Green Voice Global</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-bold text-gray-600">
+                <a href="index.html" class="hover:text-ecoForest transition-colors">Home</a>
+                <a href="about.html" class="hover:text-ecoForest transition-colors">About Us</a>
+                <a href="impact.html" class="hover:text-ecoForest transition-colors">Impact</a>
+                <a href="transparency.html" class="text-ecoForest border-b-2 border-ecoForest pb-1">Transparency</a>
+                <a href="dashboard.html" class="text-xs text-gray-400 hover:text-ecoForest transition-colors">Admin</a>
+                <a href="donate.html" class="bg-ecoClay hover:bg-[#d95d3f] text-white px-5 py-2.5 rounded-xl shadow-md transition-all tracking-wide">Donate Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="bg-ecoForest text-white py-16 md:py-24 relative overflow-hidden">
+        <div class="absolute -left-20 -bottom-20 w-96 h-96 bg-ecoGold/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-6 relative z-10 text-center">
+            <span class="text-ecoSage text-sm font-bold tracking-widest uppercase mb-4 block">100% Open Books</span>
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
+                Radical Transparency. <br>
+                <span class="text-ecoGold font-medium italic text-3xl md:text-4xl">Every Rupee Accounted For.</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-stone-300 text-sm md:text-base font-light leading-relaxed mb-8">
+                Trust is the foundation of philanthropy. We believe our donors have the absolute right to know exactly how their contributions are being utilized to empower the Irular community.
+            </p>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-6 md:p-10 -mt-8 relative z-20">
+        
+        <!-- TOP METRICS & CHART -->
+        <div class="bg-white rounded-3xl p-8 md:p-12 shadow-xl shadow-stone-300/40 border border-stone-200 mb-16">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                
+                <div>
+                    <h2 class="text-2xl font-extrabold text-ecoForest tracking-tight mb-2">Fund Allocation Matrix</h2>
+                    <p class="text-sm font-medium text-gray-500 mb-8">Data reflects the current financial year (FY 2025-2026).</p>
+                    
+                    <div class="space-y-6">
+                        <!-- Bar 1 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-ecoForest">Direct Program Expenses (Kits & Supplies)</span>
+                                <span class="text-ecoLeaf">84%</span>
+                            </div>
+                            <div class="w-full bg-stone-100 h-3 rounded-full overflow-hidden">
+                                <div class="bg-ecoLeaf h-full rounded-full" style="width: 84%"></div>
+                            </div>
+                            <p class="text-[11px] text-gray-400 mt-1">Notebooks, bags, geometry sets, and direct distribution logistics.</p>
+                        </div>
+                        
+                        <!-- Bar 2 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-ecoForest">Community Outreach & Environmental Drives</span>
+                                <span class="text-ecoGold">10%</span>
+                            </div>
+                            <div class="w-full bg-stone-100 h-3 rounded-full overflow-hidden">
+                                <div class="bg-ecoGold h-full rounded-full" style="width: 10%"></div>
+                            </div>
+                            <p class="text-[11px] text-gray-400 mt-1">Tree planting, awareness campaigns, and community meetings.</p>
+                        </div>
+
+                        <!-- Bar 3 -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-ecoForest">Administrative & Platform Costs</span>
+                                <span class="text-ecoClay">6%</span>
+                            </div>
+                            <div class="w-full bg-stone-100 h-3 rounded-full overflow-hidden">
+                                <div class="bg-ecoClay h-full rounded-full" style="width: 6%"></div>
+                            </div>
+                            <p class="text-[11px] text-gray-400 mt-1">Payment gateway fees, legal compliance, and strict operational overhead.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kit Breakdown Visualizer -->
+                <div class="bg-stone-50 rounded-2xl p-6 md:p-8 border border-stone-200">
+                    <h3 class="text-[10px] uppercase font-bold tracking-widest text-gray-400 mb-6 text-center">Standard Educational Kit Breakdown (₹865)</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm text-center">
+                            <span class="text-2xl mb-2 block">📚</span>
+                            <span class="block text-xl font-black text-ecoForest">₹430</span>
+                            <span class="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mt-1">Notebooks</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm text-center">
+                            <span class="text-2xl mb-2 block">🎒</span>
+                            <span class="block text-xl font-black text-ecoForest">₹385</span>
+                            <span class="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mt-1">School Bag</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm text-center col-span-2">
+                            <span class="text-2xl mb-2 block">📐</span>
+                            <span class="block text-xl font-black text-ecoForest">₹50</span>
+                            <span class="block text-[11px] font-bold text-gray-500 uppercase tracking-wide mt-1">Geometry Box & Stationery</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TIMELINE & DOCUMENTS SECTION -->
+        <div class="grid lg:grid-cols-12 gap-12 mb-16">
+            
+            <!-- Financial Milestones Timeline -->
+            <div class="lg:col-span-7">
+                <h2 class="text-2xl font-extrabold text-ecoForest tracking-tight mb-8">Financial Milestones</h2>
+                
+                <div class="relative border-l-2 border-stone-200 ml-3 md:ml-4 space-y-10">
+                    
+                    <!-- Timeline Item 1 -->
+                    <div class="relative pl-8">
+                        <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-ecoClay ring-4 ring-[#F4F6F0]"></div>
+                        <span class="text-xs font-bold text-ecoClay uppercase tracking-wider">Q1 2026 (Current)</span>
+                        <h3 class="text-lg font-bold text-ecoForest mt-1">Expanded Kanchipuram Outreach</h3>
+                        <p class="text-sm text-gray-600 mt-2">
+                            Successfully deployed ₹1,20,000 to completely supply 138 students in Villivalam village ahead of the new academic term.
+                        </p>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="relative pl-8">
+                        <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-ecoLeaf ring-4 ring-[#F4F6F0]"></div>
+                        <span class="text-xs font-bold text-ecoLeaf uppercase tracking-wider">2025 Financial Year</span>
+                        <h3 class="text-lg font-bold text-ecoForest mt-1">Record CSR Partnership</h3>
+                        <p class="text-sm text-gray-600 mt-2">
+                            Secured and audited our first major corporate match grant, doubling our resource allocation from ₹4.5 Lakhs to ₹9 Lakhs annually.
+                        </p>
+                    </div>
+
+                    <!-- Timeline Item 3 -->
+                    <div class="relative pl-8">
+                        <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-stone-300 ring-4 ring-[#F4F6F0]"></div>
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">2024 Financial Year</span>
+                        <h3 class="text-lg font-bold text-gray-600 mt-1">80G Tax Exemption Status</h3>
+                        <p class="text-sm text-gray-500 mt-2">
+                            Officially received and integrated 80G tax-deductible status, allowing our donors to claim tax benefits on their charitable contributions.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Statutory Documents -->
+            <div class="lg:col-span-5 space-y-6">
+                <h2 class="text-2xl font-extrabold text-ecoForest tracking-tight mb-8">Statutory Documents</h2>
+                
+                <!-- Document Card 1 -->
+                <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm flex items-center justify-between group hover:border-ecoLeaf transition-colors">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-red-50 text-red-500 rounded-xl flex items-center justify-center font-bold text-xl">
+                            📄
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-ecoForest text-sm">80G Certificate</h4>
+                            <p class="text-[10px] text-gray-400 uppercase tracking-wider mt-0.5">Tax Exemption Proof</p>
+                        </div>
+                    </div>
+                    <button class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center text-gray-400 group-hover:bg-ecoLeaf group-hover:text-white transition-all">
+                        ↓
+                    </button>
+                </div>
+
+                <!-- Document Card 2 -->
+                <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm flex items-center justify-between group hover:border-ecoLeaf transition-colors">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-50 text-blue-500 rounded-xl flex items-center justify-center font-bold text-xl">
+                            📊
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-ecoForest text-sm">Annual Report 2024-25</h4>
+                            <p class="text-[10px] text-gray-400 uppercase tracking-wider mt-0.5">Audited Financials</p>
+                        </div>
+                    </div>
+                    <button class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center text-gray-400 group-hover:bg-ecoLeaf group-hover:text-white transition-all">
+                        ↓
+                    </button>
+                </div>
+
+                <!-- Document Card 3 -->
+                <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm flex items-center justify-between group hover:border-ecoLeaf transition-colors">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-emerald-50 text-emerald-500 rounded-xl flex items-center justify-center font-bold text-xl">
+                            📜
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-ecoForest text-sm">NGO Registration</h4>
+                            <p class="text-[10px] text-gray-400 uppercase tracking-wider mt-0.5">Deed No. 823/2003</p>
+                        </div>
+                    </div>
+                    <button class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center text-gray-400 group-hover:bg-ecoLeaf group-hover:text-white transition-all">
+                        ↓
+                    </button>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- TRUST BANNER -->
+        <div class="bg-ecoForest rounded-3xl p-8 md:p-12 text-center text-white">
+            <h3 class="text-xl md:text-2xl font-extrabold mb-4">Have questions about our financials?</h3>
+            <p class="text-sm text-stone-300 max-w-2xl mx-auto mb-8">
+                We welcome inquiries from major donors and corporate partners regarding our project accounting and internal audits.
+            </p>
+            <a href="mailto:finance@greenvoiceglobal.org" class="inline-block bg-white text-ecoForest font-bold py-3 px-8 rounded-xl hover:bg-stone-100 transition-colors text-sm">
+                Contact our Finance Team
+            </a>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-ecoForest text-stone-400 py-8 border-t border-emerald-950 mt-auto">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <p class="text-white font-bold">Green Voice Global NGO • Regd No. 823/2003</p>
+            <div class="flex gap-4">
+                <a href="index.html" class="hover:text-white transition-colors">Home</a>
+                <a href="transparency.html" class="text-white transition-colors">Transparency</a>
+                <a href="donate.html" class="hover:text-white transition-colors">Donate</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

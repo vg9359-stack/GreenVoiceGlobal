@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Voice Global NGO | Empowering Indigenous Communities Since 2003</title>
+    
+    <!-- Tailwind CSS & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        ecoForest: '#0B291B',
+                        ecoLeaf: '#1E5E3A',
+                        ecoSage: '#A3B899',
+                        ecoGold: '#D4A373',
+                        ecoClay: '#E76F51'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-color: #0B291B;
+            background-image: 
+                radial-gradient(circle at 15% 120%, rgba(30, 94, 58, 0.45) 0%, transparent 50%),
+                radial-gradient(circle at 85% -20%, rgba(212, 163, 115, 0.2) 0%, transparent 50%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-[#F4F6F0] text-gray-800 font-sans antialiased min-h-screen flex flex-col selection:bg-ecoSage selection:text-ecoForest">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-stone-200/80 transition-all shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-2xl bg-ecoForest flex items-center justify-center text-white text-lg shadow-md group-hover:scale-105 transition-transform">🌱</div>
+                <div class="flex flex-col">
+                    <span class="font-extrabold text-lg text-ecoForest tracking-tight group-hover:text-ecoLeaf transition-colors">Green Voice Global</span>
+                    <span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest -mt-1">Regd No. 823/2003</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Nav Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-bold text-gray-600">
+                <a href="index.html" class="text-ecoForest border-b-2 border-ecoForest pb-1">Home</a>
+                <a href="about.html" class="hover:text-ecoForest transition-colors">About Us</a>
+                <a href="impact.html" class="hover:text-ecoForest transition-colors">Impact</a>
+                <a href="dashboard.html" class="text-xs text-gray-400 hover:text-ecoForest transition-colors">Admin Dashboard</a>
+                
+                <!-- Dynamic Auth Slot -->
+                <div id="auth-nav-slot">
+                    <a href="auth.html" class="text-ecoForest border border-stone-300 hover:bg-stone-100 px-4 py-2 rounded-xl transition-all text-xs font-extrabold">
+                        Sign Up / Log In
+                    </a>
+                </div>
+
+                <a href="donate.html" class="bg-ecoClay hover:bg-[#d95d3f] text-white px-5 py-2.5 rounded-xl shadow-md shadow-orange-900/10 hover:shadow-lg transition-all tracking-wide text-xs uppercase font-extrabold">
+                    Donate Now
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-ecoForest hover:bg-stone-100 focus:outline-none" aria-label="Toggle Navigation">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-b border-stone-200 bg-white px-6 py-6 space-y-4">
+            <a href="index.html" class="block font-bold text-ecoForest">Home</a>
+            <a href="about.html" class="block font-bold text-gray-600 hover:text-ecoForest">About Us</a>
+            <a href="impact.html" class="block font-bold text-gray-600 hover:text-ecoForest">Impact</a>
+            <a href="dashboard.html" class="block font-bold text-xs text-gray-400 hover:text-ecoForest">Admin Dashboard</a>
+            
+            <div id="auth-nav-slot-mobile" class="pt-2">
+                <a href="auth.html" class="block text-center text-ecoForest border border-stone-300 py-2 rounded-xl text-xs font-extrabold">
+                    Sign Up / Log In
+                </a>
+            </div>
+            <a href="donate.html" class="block text-center bg-ecoClay text-white py-3 rounded-xl font-bold text-sm">
+                Donate Now
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero-pattern text-white py-20 md:py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-3/5">
+                <div class="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-white/10 border border-white/20 text-ecoGold text-xs font-bold tracking-widest uppercase mb-6 backdrop-blur-sm">
+                    <span>✨</span>
+                    <span>Empowering Marginalized Communities Since 2003</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                    Empowering lives. <br>
+                    <span class="text-ecoSage">Nurturing the earth.</span>
+                </h1>
+                <p class="text-stone-300 text-base md:text-lg font-light leading-relaxed mb-8 max-w-xl">
+                    For over two decades, Green Voice Global has been bridging the gap between environmental sustainability and educational access for indigenous Irular communities in Tamil Nadu.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="donate.html" class="bg-ecoClay hover:bg-[#d95d3f] text-white font-bold py-4 px-8 rounded-xl transition-all shadow-lg shadow-orange-900/30 hover:-translate-y-0.5 text-sm">
+                        Support Our Mission →
+                    </a>
+                    <a href="auth.html" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold py-4 px-8 rounded-xl transition-all text-sm backdrop-blur-sm">
+                        Create Account
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Hero Graphics / Floating Cards -->
+            <div class="md:w-2/5 w-full">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-ecoGold/20 rounded-3xl transform translate-x-4 translate-y-4 blur-sm"></div>
+                    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=800&auto=format&fit=crop" alt="Children smiling in classroom" class="relative z-10 rounded-3xl shadow-2xl object-cover h-[420px] w-full border border-white/10">
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 z-20 glass-card p-4 rounded-2xl hidden sm:flex items-center gap-3 shadow-xl max-w-xs">
+                        <div class="w-10 h-10 rounded-xl bg-ecoSage/20 flex items-center justify-center text-xl">🎓</div>
+                        <div>
+                            <p class="text-xs font-bold text-white">100% Direct Impact</p>
+                            <p class="text-[11px] text-stone-300">Educational kits reach children directly in Kanchipuram</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- KEY STATS SECTION -->
+    <section class="py-12 bg-white border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 text-center hover:border-ecoSage transition-colors">
+                    <div class="text-3xl mb-2">🏛️</div>
+                    <h4 class="text-3xl font-extrabold text-ecoForest">2003</h4>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mt-1">Year Established</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 text-center hover:border-ecoSage transition-colors">
+                    <div class="text-3xl mb-2">📍</div>
+                    <h4 class="text-xl font-extrabold text-ecoForest mt-1">Villivalam</h4>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mt-2">Primary Focus Village</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 text-center hover:border-ecoSage transition-colors">
+                    <div class="text-3xl mb-2">🤝</div>
+                    <h4 class="text-xl font-extrabold text-ecoForest mt-1">Irular Tribe</h4>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mt-2">Community Partners</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-stone-50 border border-stone-100 text-center hover:border-ecoSage transition-colors">
+                    <div class="text-3xl mb-2">📜</div>
+                    <h4 class="text-xl font-extrabold text-ecoForest mt-1">823 / 2003</h4>
+                    <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mt-2">Official Regd No.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR STORY SECTION -->
+    <section class="py-20 bg-[#F4F6F0]">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?q=80&w=800&auto=format&fit=crop" alt="Community support" class="rounded-3xl shadow-xl shadow-stone-300/50">
+                <div class="absolute -bottom-6 -right-6 bg-ecoForest text-white p-6 rounded-3xl hidden sm:block max-w-xs shadow-xl">
+                    <p class="text-2xl font-black text-ecoGold mb-1">20+ Years</p>
+                    <p class="text-xs text-stone-300 leading-relaxed">Dedicated service to indigenous welfare and ecological protection in Tamil Nadu.</p>
+                </div>
+            </div>
+            <div>
+                <span class="text-xs font-bold text-ecoClay uppercase tracking-widest block mb-2">Our Foundation</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-ecoForest tracking-tight mb-6">Born from necessity. Driven by empathy.</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    Green Voice Global (Regd No. 823/2003) was founded with a singular conviction: true environmental conservation cannot happen while local indigenous communities struggle for basic survival and education.
+                </p>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Our primary focus centers on supporting the <strong class="text-gray-900">Irular community</strong> in the Kanchipuram district—a historically marginalized indigenous group. By providing educational resource kits directly to school-going children, we prevent dropouts and empower the next generation to protect their ancestral lands.
+                </p>
+                <a href="about.html" class="inline-flex items-center gap-2 text-ecoClay font-bold hover:gap-3 transition-all">
+                    Read our complete history <span>→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE PILLARS SECTION -->
+    <section class="py-20 bg-white border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold text-ecoGold uppercase tracking-widest block mb-2">How We Make Impact</span>
+                <h2 class="text-3xl font-extrabold text-ecoForest tracking-tight">Our Core Pillars</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Pillar 1 -->
+                <div class="bg-stone-50 p-8 rounded-3xl border border-stone-200/60 hover:-translate-y-1 transition-all duration-300 hover:shadow-lg">
+                    <div class="w-14 h-14 bg-ecoSage/20 rounded-2xl flex items-center justify-center text-2xl mb-6">📚</div>
+                    <h3 class="text-xl font-bold text-ecoForest mb-3">Educational Equity</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Supplying complete educational kits (notebooks, bags, writing instruments, geometry sets) to enable uninterrupted schooling for Irular youth.
+                    </p>
+                </div>
+                <!-- Pillar 2 -->
+                <div class="bg-stone-50 p-8 rounded-3xl border border-stone-200/60 hover:-translate-y-1 transition-all duration-300 hover:shadow-lg">
+                    <div class="w-14 h-14 bg-ecoLeaf/10 rounded-2xl flex items-center justify-center text-2xl mb-6">🌱</div>
+                    <h3 class="text-xl font-bold text-ecoForest mb-3">Ecological Action</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Leading community-driven environmental protection, tree planting drives, and promoting local biodiversity awareness across rural Tamil Nadu.
+                    </p>
+                </div>
+                <!-- Pillar 3 -->
+                <div class="bg-stone-50 p-8 rounded-3xl border border-stone-200/60 hover:-translate-y-1 transition-all duration-300 hover:shadow-lg">
+                    <div class="w-14 h-14 bg-ecoClay/10 rounded-2xl flex items-center justify-center text-2xl mb-6">✊</div>
+                    <h3 class="text-xl font-bold text-ecoForest mb-3">Community Advocacy</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Serving as a bridge between indigenous communities and regional policy-makers to safeguard tribal rights and promote social inclusion.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE IMPACT CALCULATOR -->
+    <section class="py-20 bg-stone-100 border-y border-stone-200">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-white p-8 md:p-12 rounded-3xl shadow-lg border border-stone-200">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold text-ecoClay uppercase tracking-widest block mb-1">See Your Impact</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-ecoForest">How your support changes lives</h2>
+                    <p class="text-xs text-gray-500 mt-2">Slide to see what your contribution provides to children in Villivalam village.</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-bold text-gray-700">Select Donation Amount:</span>
+                            <span id="donation-val" class="text-2xl font-black text-ecoClay">₹865</span>
+                        </div>
+                        <input id="donation-slider" type="range" min="865" max="17300" step="865" value="865" 
+                               class="w-full h-3 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-ecoClay">
+                        <div class="flex justify-between text-[11px] text-gray-400 font-bold mt-1">
+                            <span>₹865 (1 Kit)</span>
+                            <span>₹8,650 (10 Kits)</span>
+                            <span>₹17,300 (20 Kits)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 pt-4 border-t border-stone-100 text-center">
+                        <div class="bg-stone-50 p-4 rounded-2xl">
+                            <p id="calc-kits" class="text-2xl font-black text-ecoForest">1</p>
+                            <p class="text-xs font-bold text-gray-500">Educational Kits</p>
+                        </div>
+                        <div class="bg-stone-50 p-4 rounded-2xl">
+                            <p id="calc-children" class="text-2xl font-black text-ecoForest">1</p>
+                            <p class="text-xs font-bold text-gray-500">Child Supported / Year</p>
+                        </div>
+                        <div class="bg-stone-50 p-4 rounded-2xl col-span-2 md:col-span-1">
+                            <p id="calc-trees" class="text-2xl font-black text-ecoForest">5</p>
+                            <p class="text-xs font-bold text-gray-500">Trees Saplings Planted</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center pt-2">
+                        <a href="donate.html" class="inline-block bg-ecoClay hover:bg-[#d95d3f] text-white font-extrabold py-3.5 px-8 rounded-xl shadow-md transition-all text-xs uppercase tracking-wider">
+                            Donate <span id="btn-amount-text">₹865</span> Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ ACCORDION SECTION -->
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-center text-ecoForest mb-10">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4">
+                <details class="group bg-stone-50 p-5 rounded-2xl border border-stone-200 [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between cursor-pointer font-bold text-ecoForest">
+                        <span>Are my donations eligible for tax exemption?</span>
+                        <span class="transition group-open:rotate-180">🔻</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-gray-600 leading-relaxed">
+                        Yes! Green Voice Global is registered under 80G tax exemption status. Every contribution receives an official tax-deductible receipt sent straight to your email.
+                    </p>
+                </details>
+
+                <details class="group bg-stone-50 p-5 rounded-2xl border border-stone-200 [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between cursor-pointer font-bold text-ecoForest">
+                        <span>What is included in an ₹865 Educational Kit?</span>
+                        <span class="transition group-open:rotate-180">🔻</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-gray-600 leading-relaxed">
+                        Each kit contains a durable school bag, notebooks for the academic year, geometry boxes, writing supplies, and supplementary learning modules customized for indigenous learners.
+                    </p>
+                </details>
+
+                <details class="group bg-stone-50 p-5 rounded-2xl border border-stone-200 [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between cursor-pointer font-bold text-ecoForest">
+                        <span>Where is Green Voice Global located?</span>
+                        <span class="transition group-open:rotate-180">🔻</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-gray-600 leading-relaxed">
+                        Our primary field operations are concentrated in Villivalam village within the Kanchipuram District of Tamil Nadu, India.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION BANNER -->
+    <section class="py-20 bg-ecoForest text-center px-6 relative overflow-hidden">
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-full bg-ecoLeaf/30 blur-[100px] pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-6">Ready to make a tangible difference?</h2>
+            <p class="text-emerald-100 text-sm md:text-base mb-8 max-w-xl mx-auto leading-relaxed">
+                Join our mission today. A single contribution of ₹865 secures a child's complete educational kit for an entire year.
+            </p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <a href="donate.html" class="bg-ecoClay hover:bg-[#d95d3f] text-white font-extrabold py-4 px-10 rounded-xl transition-all shadow-lg shadow-orange-900/40 tracking-wide text-xs uppercase">
+                    Donate Now →
+                </a>
+                <a href="auth.html" class="bg-white/10 hover:bg-white/20 text-white font-extrabold py-4 px-8 rounded-xl border border-white/20 transition-all text-xs uppercase">
+                    Create Account
+                </a>
+            </div>
+            <p class="mt-6 text-xs text-ecoSage font-medium">80G Tax Deductible • 100% Secure Processing</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#06170F] text-stone-400 py-12 border-t border-emerald-950">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8 mb-8 border-b border-white/10 pb-8">
+            <div>
+                <span class="font-extrabold text-lg text-white tracking-tight flex items-center gap-2 mb-3">
+                    🌱 Green Voice Global
+                </span>
+                <p class="text-xs leading-relaxed max-w-xs text-stone-400">
+                    Bridging the gap between environmental sustainability and educational access for indigenous communities in Tamil Nadu since 2003.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 text-sm">Quick Links</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+                    <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+                    <li><a href="impact.html" class="hover:text-white transition-colors">Impact Gallery</a></li>
+                    <li><a href="auth.html" class="hover:text-white transition-colors text-ecoSage font-bold">Sign Up / Sign In</a></li>
+                    <li><a href="dashboard.html" class="hover:text-white transition-colors">Admin Dashboard</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 text-sm">Legal & Registration</h4>
+                <ul class="space-y-2 text-xs">
+                    <li>Official Regd No: <strong>823/2003</strong></li>
+                    <li>Status: <strong>80G Tax Exempt</strong></li>
+                    <li>Focus Area: <strong>Villivalam, Kanchipuram District</strong></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <p>&copy; 2026 Green Voice Global NGO. All rights reserved.</p>
+            <p class="text-stone-500">Built for empowerment and ecological renewal.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // User Session Management
+            const userStr = localStorage.getItem('gvg_user');
+            const authSlotDesktop = document.getElementById('auth-nav-slot');
+            const authSlotMobile = document.getElementById('auth-nav-slot-mobile');
+
+            if (userStr) {
+                try {
+                    const user = JSON.parse(userStr);
+                    const userHTML = `
+                        <div class="flex items-center gap-2 bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200">
+                            <span class="text-xs font-bold text-ecoForest">👋 ${user.name || 'Supporter'}</span>
+                            <button onclick="logoutUser()" class="text-[10px] text-red-600 hover:underline font-extrabold ml-1">
+                                Logout
+                            </button>
+                        </div>
+                    `;
+                    if (authSlotDesktop) authSlotDesktop.innerHTML = userHTML;
+                    if (authSlotMobile) authSlotMobile.innerHTML = userHTML;
+                } catch (e) {
+                    console.error("Session parse error", e);
+                }
+            }
+
+            // Impact Calculator Interactive Slider
+            const slider = document.getElementById('donation-slider');
+            const valDisplay = document.getElementById('donation-val');
+            const kitsDisplay = document.getElementById('calc-kits');
+            const childrenDisplay = document.getElementById('calc-children');
+            const treesDisplay = document.getElementById('calc-trees');
+            const btnText = document.getElementById('btn-amount-text');
+
+            if (slider) {
+                slider.addEventListener('input', (e) => {
+                    const amt = parseInt(e.target.value);
+                    const kits = Math.floor(amt / 865);
+                    const trees = kits * 5;
+
+                    valDisplay.textContent = `₹${amt.toLocaleString('en-IN')}`;
+                    if (btnText) btnText.textContent = `₹${amt.toLocaleString('en-IN')}`;
+                    kitsDisplay.textContent = kits;
+                    childrenDisplay.textContent = kits;
+                    treesDisplay.textContent = trees;
+                });
+            }
+        });
+
+        function logoutUser() {
+            localStorage.removeItem('gvg_user');
+            localStorage.removeItem('gvg_token');
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>
